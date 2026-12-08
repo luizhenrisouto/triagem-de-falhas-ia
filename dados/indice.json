@@ -1,16 +1,56 @@
 {
-  "atualizadoEm": "2026-12-06T19:08:01.578Z",
+  "atualizadoEm": "2026-12-08T00:24:51.983Z",
   "totais": {
-    "execucoes": 29,
-    "falhasTriadas": 112,
+    "execucoes": 30,
+    "falhasTriadas": 116,
     "falhasDistintas": 4,
     "acertoMedioPct": 97,
     "custoTotalUsd": 0,
     "custoIncompleto": false,
-    "horasEconomizadas": 1.7183413888888888,
+    "horasEconomizadas": 1.708853611111111,
     "issuesAbertas": 4
   },
   "execucoes": [
+    {
+      "id": "47952983848",
+      "data": "2026-12-08T00:23:21.909Z",
+      "url": "https://github.com/luizhenrisouto/triagem-de-falhas-ia/actions/runs/47952983848",
+      "commit": "8d4d82f03f317c9aba8441df9b508f139ca87611",
+      "modelo": "gemini-3.5-flash-lite",
+      "totalTestes": 9,
+      "aprovados": 5,
+      "falhas": 4,
+      "porCategoria": {
+        "bug_produto": 3,
+        "teste_instavel": 0,
+        "teste_quebrado": 1
+      },
+      "acertoGabaritoPct": 100,
+      "acertosGabarito": 4,
+      "totalComGabarito": 4,
+      "idsTriados": [
+        "5a048fa577ca",
+        "8728c72772d0",
+        "5eec75cf73c3",
+        "e9aaf5aae52d"
+      ],
+      "duracaoMediaTriagemMs": 8539,
+      "custoUsd": 0,
+      "custoIncompleto": false,
+      "minutosManuaisEstimados": 120,
+      "minutosEconomizados": 119.43073333333334,
+      "issues": {
+        "criadas": 0,
+        "atualizadas": 4,
+        "reabertas": 0
+      },
+      "issueUrls": [
+        "https://github.com/luizhenrisouto/triagem-de-falhas-ia/issues/1",
+        "https://github.com/luizhenrisouto/triagem-de-falhas-ia/issues/2",
+        "https://github.com/luizhenrisouto/triagem-de-falhas-ia/issues/4",
+        "https://github.com/luizhenrisouto/triagem-de-falhas-ia/issues/3"
+      ]
+    },
     {
       "id": "47689192400",
       "data": "2026-12-06T19:06:54.824Z",
