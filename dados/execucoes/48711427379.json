@@ -1,0 +1,149 @@
+{
+  "id": "48711427379",
+  "data": "2026-12-11T04:14:03.099Z",
+  "url": "https://github.com/luizhenrisouto/triagem-de-falhas-ia/actions/runs/48711427379",
+  "commit": "8d4d82f03f317c9aba8441df9b508f139ca87611",
+  "modelo": "gemini-3.5-flash-lite",
+  "totalTestes": 9,
+  "aprovados": 5,
+  "falhas": 4,
+  "porCategoria": {
+    "bug_produto": 3,
+    "teste_instavel": 0,
+    "teste_quebrado": 1
+  },
+  "acertoGabaritoPct": 100,
+  "acertosGabarito": 4,
+  "totalComGabarito": 4,
+  "idsTriados": [
+    "5a048fa577ca",
+    "8728c72772d0",
+    "5eec75cf73c3",
+    "e9aaf5aae52d"
+  ],
+  "duracaoMediaTriagemMs": 6551,
+  "custoUsd": 0,
+  "custoIncompleto": false,
+  "minutosManuaisEstimados": 120,
+  "minutosEconomizados": 119.56326666666666,
+  "issues": {
+    "criadas": 0,
+    "atualizadas": 4,
+    "reabertas": 0
+  },
+  "issueUrls": [
+    "https://github.com/luizhenrisouto/triagem-de-falhas-ia/issues/1",
+    "https://github.com/luizhenrisouto/triagem-de-falhas-ia/issues/2",
+    "https://github.com/luizhenrisouto/triagem-de-falhas-ia/issues/4",
+    "https://github.com/luizhenrisouto/triagem-de-falhas-ia/issues/3"
+  ],
+  "resultados": [
+    {
+      "falhaId": "5a048fa577ca",
+      "titulo": "carrinho.spec.ts > Carrinho > remover produto esvazia o carrinho",
+      "triagem": {
+        "categoria": "teste_quebrado",
+        "confianca": 0.95,
+        "resumo": "Falha ao tentar remover item do carrinho devido a seletor incorreto",
+        "passos": [
+          "Abrir a pagina de login",
+          "Entrar com o usuario valido",
+          "Adicionar um produto ao carrinho",
+          "Ir para a pagina do carrinho",
+          "Tentar clicar no botao de remover o item"
+        ],
+        "esperado": "O botao de remocao do item deve ser encontrado e clicado com sucesso.",
+        "obtido": "O teste falhou por tempo excedido ao procurar pelo seletor de teste 'remover-item'.",
+        "causaProvavel": "O seletor usado no teste ('remover-item') nao corresponde ao atributo real do elemento na pagina, pois a tela mostra o botao com o texto 'Remove' mas o seletor testado difere do padrao da aplicacao.",
+        "sugestaoCorrecao": "Atualizar o seletor no teste para o atributo correto usado na aplicacao para o botao de remocao do produto."
+      },
+      "erroTriagem": null,
+      "acaoIssue": "atualizada",
+      "issueUrl": "https://github.com/luizhenrisouto/triagem-de-falhas-ia/issues/1",
+      "erroIssue": null,
+      "tokensEntrada": 2172,
+      "tokensSaida": 264,
+      "custoUsd": 0,
+      "duracaoTriagemMs": 6551
+    },
+    {
+      "falhaId": "8728c72772d0",
+      "titulo": "catalogo.spec.ts > Catálogo > imagem de cada produto corresponde ao produto",
+      "triagem": {
+        "categoria": "bug_produto",
+        "confianca": 0.95,
+        "resumo": "Todas as imagens dos produtos são iguais no perfil problem_user",
+        "passos": [
+          "Abrir a página de login",
+          "Entrar com o usuário problem_user",
+          "Verificar as imagens dos produtos no catálogo"
+        ],
+        "esperado": "Cada produto deve exibir sua imagem correspondente e única.",
+        "obtido": "Todos os produtos exibem exatamente a mesma imagem de um cachorro.",
+        "causaProvavel": "O usuário problem_user está configurado no produto para exibir a mesma imagem quebrada em todos os itens do catálogo.",
+        "sugestaoCorrecao": "Verificar com o time de produto e desenvolvimento a regra de negócio para a exibição de imagens no perfil problem_user."
+      },
+      "erroTriagem": null,
+      "acaoIssue": "atualizada",
+      "issueUrl": "https://github.com/luizhenrisouto/triagem-de-falhas-ia/issues/2",
+      "erroIssue": null,
+      "tokensEntrada": 2493,
+      "tokensSaida": 197,
+      "custoUsd": 0,
+      "duracaoTriagemMs": 6551
+    },
+    {
+      "falhaId": "5eec75cf73c3",
+      "titulo": "checkout.spec.ts > Checkout > campo sobrenome aceita texto no checkout",
+      "triagem": {
+        "categoria": "bug_produto",
+        "confianca": 0.95,
+        "resumo": "Campo de sobrenome não aceita texto para o usuário problem_user",
+        "passos": [
+          "Abrir a página de checkout",
+          "Preencher o campo Sobrenome com Lima"
+        ],
+        "esperado": "O campo de sobrenome deve conter o texto digitado Lima.",
+        "obtido": "O campo de sobrenome permanece vazio.",
+        "causaProvavel": "O teste utiliza o usuário problem_user, conhecido por apresentar falhas propositais em campos de formulário, impedindo que o texto seja inserido no campo Last Name.",
+        "sugestaoCorrecao": "O time do produto deve verificar a implementação do campo Last Name para o perfil problem_user."
+      },
+      "erroTriagem": null,
+      "acaoIssue": "atualizada",
+      "issueUrl": "https://github.com/luizhenrisouto/triagem-de-falhas-ia/issues/4",
+      "erroIssue": null,
+      "tokensEntrada": 2588,
+      "tokensSaida": 191,
+      "custoUsd": 0,
+      "duracaoTriagemMs": 6551
+    },
+    {
+      "falhaId": "e9aaf5aae52d",
+      "titulo": "checkout.spec.ts > Checkout > finalizar compra conclui o pedido",
+      "triagem": {
+        "categoria": "bug_produto",
+        "confianca": 0.9,
+        "resumo": "Botão Finish não conclui o pedido e não exibe a mensagem de confirmação para o usuário de erro",
+        "passos": [
+          "Abrir a página de login",
+          "Entrar com o usuário de erro",
+          "Adicionar um produto ao carrinho e ir para o checkout",
+          "Preencher os dados de envio",
+          "Clicar em Continuar e depois em Finalizar"
+        ],
+        "esperado": "A página de confirmação do pedido é exibida com a mensagem de agradecimento.",
+        "obtido": "A aplicação permanece na página de resumo do checkout sem concluir o pedido.",
+        "causaProvavel": "O usuário utilizado no teste simula falhas específicas no produto, impedindo a conclusão do pedido ao clicar no botão Finish.",
+        "sugestaoCorrecao": "O time do produto deve verificar o comportamento do usuário de erro na etapa de finalização do checkout."
+      },
+      "erroTriagem": null,
+      "acaoIssue": "atualizada",
+      "issueUrl": "https://github.com/luizhenrisouto/triagem-de-falhas-ia/issues/3",
+      "erroIssue": null,
+      "tokensEntrada": 2369,
+      "tokensSaida": 236,
+      "custoUsd": 0,
+      "duracaoTriagemMs": 6551
+    }
+  ]
+}
